@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Discovery · Design Taste</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1614;
+    --paper: #f5f0ea;
+    --cream: #ede8df;
+    --accent: #c8433a;
+    --gold: #b89a5a;
+    --muted: #8a8078;
+    --track: #d8d0c4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  header {
+    padding: 48px 60px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .step-counter {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .hero {
+    padding: 80px 60px 40px;
+    max-width: 700px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 480px;
+  }
+
+  /* Form */
+  .form-wrap {
+    padding: 20px 60px 80px;
+  }
+
+  .client-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 560px;
+    margin-bottom: 60px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field-group label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .field-group input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--track);
+    padding: 10px 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .field-group input:focus {
+    border-bottom-color: var(--gold);
+  }
+
+  .field-group input::placeholder { color: var(--track); }
+
+  /* Sliders Section */
+  .sliders-section {
+    max-width: 760px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .section-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+
+  .slider-card {
+    margin-bottom: 44px;
+    padding: 32px 36px;
+    background: var(--cream);
+    border-radius: 4px;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .slider-card:hover { transform: translateY(-2px); }
+
+  .slider-number {
+    position: absolute;
+    top: 32px;
+    right: 36px;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--track);
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  .slider-question {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .slider-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 28px;
+    line-height: 1.4;
+    max-width: 440px;
+  }
+
+  .slider-poles {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+
+  .pole {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pole-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .pole-desc {
+    font-size: 11px;
+    color: var(--muted);
+    max-width: 140px;
+    line-height: 1.4;
+  }
+
+  .pole.right {
+    text-align: right;
+  }
+
+  .pole.right .pole-desc { margin-left: auto; }
+
+  /* Custom range */
+  .range-wrap {
+    position: relative;
+    padding: 8px 0;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 2px;
+    background: var(--track);
+    outline: none;
+    cursor: pointer;
+    position: relative;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 2px;
+    background: linear-gradient(to right, var(--gold) var(--val, 50%), var(--track) var(--val, 50%));
+    border-radius: 2px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--ink);
+    margin-top: -9px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    transition: transform 0.15s, background 0.15s;
+    cursor: grab;
+  }
+
+  input[type="range"]:active::-webkit-slider-thumb {
+    transform: scale(1.25);
+    background: var(--accent);
+    cursor: grabbing;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    cursor: grab;
+  }
+
+  .range-value {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 10px;
+    height: 16px;
+    transition: opacity 0.3s;
+  }
+
+  /* Open-ended */
+  .open-fields {
+    max-width: 760px;
+    margin-top: 60px;
+  }
+
+  .open-field {
+    margin-bottom: 36px;
+  }
+
+  .open-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .open-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  textarea {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--track);
+    border-radius: 3px;
+    padding: 16px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    resize: vertical;
+    min-height: 88px;
+    outline: none;
+    line-height: 1.7;
+    transition: border-color 0.3s;
+  }
+
+  textarea:focus { border-color: var(--gold); }
+  textarea::placeholder { color: var(--track); }
+
+  /* Submit */
+  .submit-area {
+    max-width: 760px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid var(--track);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .submit-note {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 340px;
+    line-height: 1.7;
+  }
+
+  .submit-btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 16px 42px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s, letter-spacing 0.2s;
+  }
+
+  .submit-btn:hover {
+    background: var(--accent);
+    letter-spacing: 0.28em;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,22,20,0.7);
+    backdrop-filter: blur(4px);
+    z-index: 900;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: var(--paper);
+    max-width: 520px;
+    width: 90%;
+    padding: 52px 48px;
+    border-radius: 4px;
+    text-align: center;
+    animation: modalIn 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+
+  .modal p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .modal-results {
+    background: var(--cream);
+    border-radius: 3px;
+    padding: 20px 24px;
+    text-align: left;
+    margin-bottom: 28px;
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  .modal-results strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .modal-close {
+    background: transparent;
+    border: 1px solid var(--track);
+    padding: 12px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    color: var(--ink);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .modal-close:hover { border-color: var(--ink); }
+
+  /* Animate in */
+  .slider-card {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.5s forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .slider-card:nth-child(1) { animation-delay: 0.1s; }
+  .slider-card:nth-child(2) { animation-delay: 0.18s; }
+  .slider-card:nth-child(3) { animation-delay: 0.26s; }
+  .slider-card:nth-child(4) { animation-delay: 0.34s; }
+  .slider-card:nth-child(5) { animation-delay: 0.42s; }
+  .slider-card:nth-child(6) { animation-delay: 0.50s; }
+  .slider-card:nth-child(7) { animation-delay: 0.58s; }
+
+  @media (max-width: 640px) {
+    header, .hero, .form-wrap { padding-left: 28px; padding-right: 28px; }
+    .client-fields { grid-template-columns: 1fr; }
+    .slider-card { padding: 24px 20px; }
+    .slider-number { font-size: 26px; top: 20px; right: 20px; }
+    .submit-area { flex-direction: column; align-items: flex-start; }
+    .modal { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Brand Discovery</div>
+  <div class="step-counter">Design Taste Assessment</div>
+</header>
+
+<div class="hero">
+  <div class="hero-label">Client Questionnaire</div>
+  <h1>Tell me about<br>your <em>aesthetic</em><br>instincts.</h1>
+  <p>Move each slider towards the direction that feels most true to your brand vision. There are no wrong answers — just your honest instincts.</p>
+</div>
+
+<div class="form-wrap">
+  <div class="client-fields">
+    <div class="field-group">
+      <label>Your Name</label>
+      <input type="text" id="clientName" placeholder="Jane Smith">
+    </div>
+    <div class="field-group">
+      <label>Brand / Company</label>
+      <input type="text" id="brandName" placeholder="Acme Studio">
+    </div>
+    <div class="field-group" style="grid-column: 1 / -1">
+      <label>Industry</label>
+      <input type="text" id="industry" placeholder="e.g. Fashion, Tech, Wellness...">
+    </div>
+  </div>
+
+  <div class="sliders-section">
+    <div class="section-title">The Spectrum</div>
+    <p class="section-sub">Drag each handle to reflect where your brand naturally lives — or aspires to be.</p>
+
+    <!-- Slider 1 -->
+    <div class="slider-card" id="card-0">
+      <div class="slider-number">01</div>
+      <div class="slider-question">Personality</div>
+      <div class="slider-title">How should your brand feel when someone encounters it for the first time?</div>
+      <div class="slider-poles">
+        <div class="pole left">
+          <div class="pole-label">Premium</div>
+          <div class="pole-desc">Refined, exclusive, commanding respect</div>
+        </div>
+        <div class="pole right">
+          <div class="pole-label">Playful</div>
+          <div class="pole-desc">Joyful, approachable, full of delight</div>
+        </div>
+      </div>
+      <div class="range-wrap">
+        <input type="range" min="0" max="100" value="50" class="taste-slider" data-label="Premium ↔ Playful">
+      </div>
+      <div class="range-value">Balanced</div>
+    </div>
+
+    <!-- Slider 2 -->
+    <div class="slider-card" id="card-1">
+      <div class="slider-number">02</div>
+      <div class="slider-question">Visual Weight</div>
+      <div class="slider-title">When you picture your brand's visual world, what do you see?</div>
+      <div class="slider-poles">
+        <div class="pole left">
+          <div class="pole-label">Minimal</div>
+          <div class="pole-desc">Clean white space, sparse, breathing room</div>
+        </div>
+        <div class="pole right">
+          <div class="pole-label">Rich</div>
+          <div class="pole-desc">Layered, detailed, visually abundant</div>
+        </div>
+      </div>
+      <div class="range-wrap">
+        <input type="range" min="0" max="100" value="50" class="taste-slider" data-label="Minimal ↔ Rich">
+      </div>
+      <div class="range-value">Balanced</div>
+    </div>
+
+    <!-- Slider 3 -->
+    <div class="slider-card" id="card-2">
+      <div class="slider-number">03</div>
+      <div class="slider-question">Tone of Voice</div>
+      <div class="slider-title">How does your brand speak to its audience?</div>
+      <div class="slider-poles">
+        <div class="pole left">
+          <div class="pole-label">Formal</div>
+          <div class="pole-desc">Authoritative, professional, measured</div>
+        </div>
+        <div class="pole right">
+          <div class="pole-label">Casual</div>
+          <div class="pole-desc">Conversational, warm, like a friend</div>
+        </div>
+      </div>
+      <div class="range-wrap">
+        <input type="range" min="0" max="100" value="50" class="taste-slider" data-label="Formal ↔ Casual">
+      </div>
+      <div class="range-value">Balanced</div>
+    </div>
+
+    <!-- Slider 4 -->
+    <div class="slider-card" id="card-3">
+      <div class="slider-number">04</div>
+      <div class="slider-question">Color Energy</div>
+      <div class="slider-title">What palette instinctively feels right for your world?</div>
+      <div class="slider-poles">
+        <div class="pole left">
+          <div class="pole-label">Neutral</div>
+          <div class="pole-desc">Blacks, whites, beiges, timeless tones</div>
+        </div>
+        <div class="pole right">
+          <div class="pole-label">Vibrant</div>
+          <div class="pole-desc">Bold hues, saturated, eye-catching energy</div>
+        </div>
+      </div>
+      <div class="range-wrap">
+        <input type="range" min="0" max="100" value="50" class="taste-slider" data-label="Neutral ↔ Vibrant">
+      </div>
+      <div class="range-value">Balanced</div>
+    </div>
+
+    <!-- Slider 5 -->
+    <div class="slider-card" id="card-4">
+      <div class="slider-number">05</div>
+      <div class="slider-question">Era & Feel</div>
+      <div class="slider-title">Where does your brand feel at home in time?</div>
+      <div class="slider-poles">
+        <div class="pole left">
+          <div class="pole-label">Classic</div>
+          <div class="pole-desc">Heritage, timeless, nostalgic warmth</div>
+        </div>
+        <div class="pole right">
+          <div class="pole-label">Modern</div>
+          <div class="pole-desc">Forward-thinking, cutting-edge, digital-native</div>
+        </div>
+      </div>
+      <div class="range-wrap">
+        <input type="range" min="0" max="100" value="50" class="taste-slider" data-label="Classic ↔ Modern">
+      </div>
+      <div class="range-value">Balanced</div>
+    </div>
+
+    <!-- Slider 6 -->
+    <div class="slider-card" id="card-5">
+      <div class="slider-number">06</div>
+      <div class="slider-question">Audience Relationship</div>
+      <div class="slider-title">How do you want your customers to feel about the brand?</div>
+      <div class="slider-poles">
+        <div class="pole left">
+          <div class="pole-label">Aspirational</div>
+          <div class="pole-desc">A step above, something to aspire to</div>
+        </div>
+        <div class="pole right">
+          <div class="pole-label">Relatable</div>
+          <div class="pole-desc">Accessible, for everyone, inclusive</div>
+        </div>
+      </div>
+      <div class="range-wrap">
+        <input type="range" min="0" max="100" value="50" class="taste-slider" data-label="Aspirational ↔ Relatable">
+      </div>
+      <div class="range-value">Balanced</div>
+    </div>
+
+    <!-- Slider 7 -->
+    <div class="slider-card" id="card-6">
+      <div class="slider-number">07</div>
+      <div class="slider-question">Typography Personality</div>
+      <div class="slider-title">If your brand had a typeface soul, what would it be?</div>
+      <div class="slider-poles">
+        <div class="pole left">
+          <div class="pole-label">Serif</div>
+          <div class="pole-desc">Editorial, elegant, literary gravitas</div>
+        </div>
+        <div class="pole right">
+          <div class="pole-label">Sans-Serif</div>
+          <div class="pole-desc">Clean, utilitarian, systematic clarity</div>
+        </div>
+      </div>
+      <div class="range-wrap">
+        <input type="range" min="0" max="100" value="50" class="taste-slider" data-label="Serif ↔ Sans-Serif">
+      </div>
+      <div class="range-value">Balanced</div>
+    </div>
+  </div>
+
+  <!-- Open-ended -->
+  <div class="open-fields">
+    <div class="open-field">
+      <span class="open-label">Inspiration</span>
+      <div class="open-title">Name 2–3 brands (in any industry) whose visual identity you admire.</div>
+      <textarea id="inspirationBrands" placeholder="e.g. Aesop, Apple, Moleskine — and briefly why each resonates..."></textarea>
+    </div>
+    <div class="open-field">
+      <span class="open-label">Avoidance</span>
+      <div class="open-title">What kind of design direction should we absolutely avoid?</div>
+      <textarea id="avoidance" placeholder="e.g. Anything that feels corporate or generic, no bright primary colors..."></textarea>
+    </div>
+    <div class="open-field">
+      <span class="open-label">One Word</span>
+      <div class="open-title">If your brand were a single word, what would it be?</div>
+      <textarea id="oneWord" style="min-height: 60px;" placeholder="e.g. Timeless / Fierce / Gentle / Bold..."></textarea>
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <p class="submit-note">Your answers help me build a design direction that's uniquely yours. I'll review everything before our next session.</p>
+    <button class="submit-btn" onclick="handleSubmit()">Submit Responses</button>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-icon">✦</div>
+    <h2>Beautifully done.</h2>
+    <p>Here's a summary of your design taste profile. Copy or screenshot this to share with your designer.</p>
+    <div class="modal-results" id="modalResults"></div>
+    <button class="modal-close" onclick="closeModal()">Close & Review</button>
+  </div>
+</div>
+
+<script>
+  const sliders = document.querySelectorAll('.taste-slider');
+
+  function getLabel(val, leftLabel, rightLabel) {
+    if (val < 20) return `Strongly ${leftLabel}`;
+    if (val < 38) return `Leaning ${leftLabel}`;
+    if (val <= 62) return 'Balanced';
+    if (val < 80) return `Leaning ${rightLabel}`;
+    return `Strongly ${rightLabel}`;
+  }
+
+  sliders.forEach(slider => {
+    const card = slider.closest('.slider-card');
+    const display = card.querySelector('.range-value');
+    const poles = card.querySelectorAll('.pole-label');
+    const leftLabel = poles[0].textContent;
+    const rightLabel = poles[1].textContent;
+
+    function update() {
+      const val = parseInt(slider.value);
+      slider.style.setProperty('--val', val + '%');
+      display.textContent = getLabel(val, leftLabel, rightLabel);
+
+      // Update gradient via CSS custom property on the track
+      slider.style.background = `linear-gradient(to right, #b89a5a ${val}%, #d8d0c4 ${val}%)`;
+    }
+
+    update();
+    slider.addEventListener('input', update);
+  });
+
+  function handleSubmit() {
+    const name = document.getElementById('clientName').value || '—';
+    const brand = document.getElementById('brandName').value || '—';
+    const industry = document.getElementById('industry').value || '—';
+    const inspiration = document.getElementById('inspirationBrands').value || '—';
+    const avoidance = document.getElementById('avoidance').value || '—';
+    const oneWord = document.getElementById('oneWord').value || '—';
+
+    let results = `<strong>Client:</strong> ${name}\n<strong>Brand:</strong> ${brand}\n<strong>Industry:</strong> ${industry}\n\n`;
+    results += `<strong>— Taste Spectrum —</strong>\n`;
+
+    const cards = document.querySelectorAll('.slider-card');
+    cards.forEach(card => {
+      const label = card.querySelector('.slider-title').textContent.trim();
+      const val = card.querySelector('.range-value').textContent;
+      const poles = card.querySelectorAll('.pole-label');
+      const axis = `${poles[0].textContent} ↔ ${poles[1].textContent}`;
+      results += `${axis}: <strong>${val}</strong>\n`;
+    });
+
+    results += `\n<strong>— Open Responses —</strong>\n`;
+    results += `Admired brands: ${inspiration}\n`;
+    results += `Avoid: ${avoidance}\n`;
+    results += `Brand in one word: <strong>${oneWord}</strong>`;
+
+    document.getElementById('modalResults').innerHTML = results.replace(/\n/g, '<br>');
+    document.getElementById('modalOverlay').classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('show');
+  }
+
+  document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>
